@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تواصل معي | نورة عادل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact" class="antialiased selection:bg-white selection:text-[#284e57]">
+  <div class="fantasy-stage" aria-hidden="true">
+    <div class="fantasy-aurora aurora-one"></div><div class="fantasy-aurora aurora-two"></div><div class="fantasy-aurora aurora-three"></div><div class="energy-grid"></div>
+  </div>
+  <div id="site-header"></div>
+
+  <section class="relative z-10 py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 reveal-item">
+        <div class="text-center max-w-2xl mx-auto mb-8 space-y-2">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">تواصل مباشر</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-black"> يسعدني تواصلكم لطلب تصميم أو بدء تعاون جديد</h1>
+          <p class="text-sm sm:text-base text-white/80">أرسل تفاصيل طلبك ليتم فتح رسالة واتساب جاهزة مباشرة على الرقم <span dir="ltr" class="font-bold">0507020386</span>.</p>
+        </div>
+
+        <form id="contact-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="sender-name" class="block text-xs font-extrabold mb-1.5 text-white/90">الاسم الكريم</label>
+            <input id="sender-name" type="text" required placeholder="اكتب اسمك" class="w-full rounded-xl bg-white/15 border border-white/25 focus:border-white focus:bg-white/20 outline-none px-4 py-3 text-sm text-white placeholder-white/60 transition-all">
+          </div>
+          <div>
+            <label for="sender-phone" class="block text-xs font-extrabold mb-1.5 text-white/90">رقم الجوال</label>
+            <input id="sender-phone" type="tel" required placeholder="05xxxxxxxx" class="w-full rounded-xl bg-white/15 border border-white/25 focus:border-white focus:bg-white/20 outline-none px-4 py-3 text-sm text-white placeholder-white/60 transition-all">
+          </div>
+          <div class="sm:col-span-2">
+            <label for="service-type" class="block text-xs font-extrabold mb-1.5 text-white/90">نوع الخدمة</label>
+            <select id="service-type" class="w-full rounded-xl bg-[#2c5660] border border-white/25 focus:border-white outline-none px-4 py-3 text-sm text-white transition-all">
+              <option value="تصميم هوية بصرية ومواد إعلانية">تصميم هوية بصرية ومواد إعلانية</option>
+              <option value="إدارة وتخطيط الحملات التسويقية">إدارة وتخطيط الحملات التسويقية</option>
+              <option value="تقديم دورة تدريبية أو ورشة عمل">تقديم دورة تدريبية أو ورشة عمل</option>
+              <option value="استشارة إدارية أو تسويقية">استشارة إدارية أو تسويقية</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="project-notes" class="block text-xs font-extrabold mb-1.5 text-white/90">تفاصيل الرسالة</label>
+            <textarea id="project-notes" rows="4" placeholder="اكتب نبذة مختصرة عن المشروع أو الموعد المقترح..." class="w-full rounded-xl bg-white/15 border border-white/25 focus:border-white focus:bg-white/20 outline-none px-4 py-3 text-sm text-white placeholder-white/60 transition-all"></textarea>
+          </div>
+          <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-xs text-white/80 flex items-center gap-4">
+              <span><i class="fa-solid fa-envelope ml-1"></i> norah.adel86@gmail.com</span>
+              <span><i class="fa-solid fa-phone ml-1"></i> 0507020386</span>
+            </div>
+            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-[#eff7f9] text-[#22454e] font-extrabold text-sm px-7 py-3.5 rounded-2xl shadow-lg transition-all">
+              <i class="fa-brands fa-whatsapp text-lg"></i><span>إرسال عبر واتساب</span>
+            </button>
+          </div>
+        </form>
+        <div id="form-feedback" class="hidden mt-4 text-center text-xs font-bold bg-white/15 border border-white/25 rounded-xl py-2.5 px-4"></div>
+        
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

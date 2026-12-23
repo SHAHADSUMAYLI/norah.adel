@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التصاميم | نورة عادل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 35s linear infinite;
+      animation-play-state: running !important;
+    }
+
+    /* إلغاء الفراغ فوق الهيدر وتحت التذييل */
+    body[data-page="identities"] {
+      margin: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    body[data-page="identities"] #site-header,
+    body[data-page="identities"] #site-header > * {
+      margin-top: 0 !important;
+      top: 0 !important;
+    }
+    body[data-page="identities"] #site-footer,
+    body[data-page="identities"] #site-footer > * {
+      margin-bottom: 0 !important;
+    }
+
+    #works-marquee {
+      width: 100%;
+      max-width: 100%;
+      grid-column: 1 / -1;
+      flex-basis: 100%;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    #works-marquee .marquee-viewport {
+      width: 100%;
+      overflow: hidden;
+      direction: ltr;
+    }
+
+    #works-marquee .marquee-track {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 1rem;
+      width: max-content;
+      will-change: transform;
+      animation: worksMarqueeInfinite 60s linear infinite;
+    }
+
+    #works-marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes worksMarqueeInfinite {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    /* تنسيق الصور القابلة للفتح ونافذة العرض */
+    .group-gallery-img {
+      cursor: zoom-in;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .group-gallery-img:hover {
+      transform: scale(1.02);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    #design-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(10, 22, 27, 0.88);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    #design-lightbox.active {
+      display: flex;
+    }
+
+    /* سكرول داخل المجموعة إذا كثرت الصور */
+    article > div.grid:has(> .group-gallery-img) {
+      max-height: 26rem;            /* ارتفاع منطقة الصوه   */
+      overflow-y: auto;
+      align-content: start;
+      padding: 4px;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+    }
+    @media (max-width: 640px) {
+      article > div.grid:has(> .group-gallery-img) { max-height: 21rem; }
+    }
+
+    #works-marquee { scroll-margin-top: 6rem; }
+
+    /* صور المطبوعات كلها بنفس المقاس (حتى العرضية) وبدون قص */
+    img.group-gallery-img[data-n] {
+      object-fit: contain !important;
+      padding-inline: max(0.4rem, calc((100% - var(--img-card-height, 9rem) + 0.8rem) / 2)) !important;
+    }
+
+    /* تثبيت الشريط العلوي، والتذييل في آخر الصفحة */
+    body[data-page="identities"] {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    body[data-page="identities"] #site-header {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transform: none !important;
+      animation: none !important;
+    }
+    body[data-page="identities"] #site-footer {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      margin-top: auto !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    #books-section, #visual-identities-part, #graphic-design-section, #works-marquee {
+      scroll-margin-top: 7rem;
+    }
+  </style>
+</head>
+<body data-page="identities" class="antialiased selection:bg-white selection:text-[#284e57]">
+  <div class="fantasy-stage" aria-hidden="true">
+    <div class="fantasy-aurora aurora-one"></div>
+    <div class="fantasy-aurora aurora-two"></div>
+    <div class="fantasy-aurora aurora-three"></div>
+    <div class="energy-grid"></div>
+  </div>
+
+  <div id="site-header"></div>
+
+  <!-- قسم التصاميم -->
+  <section id="visual-identities-section" class="relative z-10 pt-24 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-8 border-b border-white/15 reveal-item">
+        <div class="space-y-2.5 max-w-3xl">
+          <span class="inline-block px-4 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">أعمال الهوية والتصميم</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-black">التصاميم</h1>
+          <p class="text-sm sm:text-base text-white/80 leading-relaxed">تنقّل بين صور كل عمل مباشرة داخل البطاقة أو افتح أي تصميم بملء الشاشة للاستمتاع بتفاصيله الحية.</p>
+        </div>
+        <div id="identity-tabs" class="flex flex-wrap items-center gap-2">
+          <a href="#books-section" class="identity-tab active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-white/30 transition-all">مؤلفاتي</a>
+          <a href="#visual-identities-part" class="identity-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-white/25 bg-white/10 text-white hover:border-white transition-all">الهويات البصرية</a>
+          <a href="#graphic-design-section" class="identity-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-white/25 bg-white/10 text-white hover:border-white transition-all">التصميم الجرافيكي</a>
+          <a href="#works-marquee" class="identity-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border border-white/25 bg-white/10 text-white hover:border-white transition-all">عملائي</a>
+        </div>
+      </div>
+
+      <!-- قسم مؤلفاتي -->
+      <section id="books-section" class="relative z-10 pb-16 mb-12 border-b border-white/15">
+        <div class="pb-8 mb-8 reveal-item">
+          <div class="space-y-2.5 max-w-3xl">
+            <span class="inline-block px-4 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">إصدارات وتأليف</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-black">مؤلفاتي</h2>
+            <p class="text-sm sm:text-base text-white/80 leading-relaxed">إصدارات ومؤلفات معرفية من تأليفي.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-item">
+          <!-- البطاقة الأولى: صورة غلاف الكتاب + العنوان والنبذة -->
+          <article class="glass-card rounded-3xl p-5 space-y-4">
+            <img src="images/40.png" alt="غلاف الكتاب" class="group-gallery-img w-full h-72 object-cover rounded-2xl border border-white/15">
+            <div class="space-y-2">
+              <h3 class="font-display font-black text-xl text-white">مجتمع هارب</h3>
+              <p class="text-sm text-white/80 leading-relaxed">
+رحلة فكرية في سيكولوجية الهروب ما بين تجنب المواجهة والبحث عن الذات              </p>
+            </div>
+          </article>
+
+          <!-- البطاقة الثانية: أبرز محاور الكتاب -->
+          <article class="glass-card rounded-3xl p-5 space-y-4 flex flex-col justify-center">
+            <h3 class="font-display font-black text-xl text-white">نبذه عن كتابي</h3>
+            <ul class="space-y-3 text-sm sm:text-base text-white/85 leading-relaxed list-disc list-inside">
+<li>في كتابي «مجتمع هارب» ناقشت مفهوم الهروب في حياتنا اليومية، وأشكاله المختلفة التي نمارسها أحيانا دون وعي، مثل التسويف والهروب من المشاعر والمسؤوليات والعلاقات. كما تناولت الفرق بين الهروب السلبي والهروب الإيجابي، وكيف يمكن للابتعاد أن يكون وسيلة لاستعادة التوازن وليس تجنبا للمواجهة. وركزت على أهمية فهم دوافعنا، ومعرفة متى نحتاج إلى الابتعاد ومتى ينبغي علينا المواجهة، لنصل إلى علاقة أكثر وعيا مع أنفسنا وواقعنا.</li>             
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- جزء الهويات البصرية (من 1 إلى 20) -->
+      <div id="visual-identities-part" class="space-y-8 mb-20">
+        <h2 class="font-display text-2xl sm:text-3xl font-black">الهويات البصرية</h2>
+        <div id="identities-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!-- المجموعة الأولى (1-4) -->
+          <article class="glass-card rounded-3xl p-5 space-y-4">
+            <h3 class="font-display font-black text-lg text-white">الهوية البصرية — المجموعة الأولى</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <img src="images/1.png" alt="الهوية 1" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/2.png" alt="الهوية 2" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/3.png" alt="الهوية 3" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/4.png" alt="الهوية 4" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+            </div>
+          </article>
+
+          <!-- المجموعة الثانية (5-8) -->
+          <article class="glass-card rounded-3xl p-5 space-y-4">
+            <h3 class="font-display font-black text-lg text-white">الهوية البصرية — المجموعة الثانية</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <img src="images/5.png" alt="الهوية 5" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/6.png" alt="الهوية 6" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/7.png" alt="الهوية 7" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/8.png" alt="الهوية 8" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+            </div>
+          </article>
+
+          <!-- المجموعة الثالثة (9-12) -->
+          <article class="glass-card rounded-3xl p-5 space-y-4">
+            <h3 class="font-display font-black text-lg text-white">الهوية البصرية — المجموعة الثالثة</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <img src="images/9.png" alt="الهوية 9" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/10.png" alt="الهوية 10" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/11.png" alt="الهوية 11" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/12.png" alt="الهوية 12" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+            </div>
+          </article>
+
+          <!-- المجموعة الرابعة (13-16) -->
+          <article class="glass-card rounded-3xl p-5 space-y-4">
+            <h3 class="font-display font-black text-lg text-white">الهوية البصرية — المجموعة الرابعة</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <img src="images/13.png" alt="الهوية 13" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/14.png" alt="الهوية 14" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/15.png" alt="الهوية 15" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/16.png" alt="الهوية 16" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+            </div>
+          </article>
+
+          <!-- المجموعة الخامسة (17-20) -->
+          <article class="glass-card rounded-3xl p-5 space-y-4">
+            <h3 class="font-display font-black text-lg text-white">الهوية البصرية — المجموعة الخامسة</h3>
+            <div class="grid grid-cols-2 gap-3">
+              <img src="images/17.png" alt="الهوية 17" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/18.png" alt="الهوية 18" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/19.png" alt="الهوية 19" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              <img src="images/20.png" alt="الهوية 20" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- جزء التصميم الجرافيكي (من 21 إلى 30) -->
+      <section id="graphic-design-section" class="relative z-10 pt-12 border-t border-white/15">
+        <div class="pb-8 mb-8 reveal-item">
+          <div class="space-y-2.5 max-w-3xl">
+            <span class="inline-block px-4 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-extrabold">أعمال التصميم الجرافيكي</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-black">التصميم الجرافيكي</h2>
+            <p class="text-sm sm:text-base text-white/80 leading-relaxed">مجموعة أعمال التصميم الجرافيكي والإعلانات.</p>
+          </div>
+        </div>
+
+        <div id="graphic-design-part" class="space-y-6">
+          <div id="graphic-design-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8 reveal-item">
+
+            <!-- المجموعة الأولى (21-24) -->
+            <article class="glass-card rounded-3xl p-5 space-y-4">
+              <h3 class="font-display font-black text-lg text-white">التصميم الجرافيكي — التواصل الإجتماعي</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <img src="images/media8.jpeg" alt="تصميم 28" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media9.jpeg" alt="تصميم 29" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media10.jpeg" alt="تصميم 30" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media7.jpeg" alt="تصميم 27" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media5.jpeg" alt="تصميم 25" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media1.jpeg" alt="تصميم 21" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media2.jpeg" alt="تصميم 22" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media3.jpeg" alt="تصميم 23" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/media4.jpeg" alt="تصميم 24" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                  <img src="images/media6.jpeg" alt="تصميم 26" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+
+              </div>
+            </article>
+
+            <!-- المجموعة الثانية (25-28) -->
+            <article class="glass-card rounded-3xl p-5 space-y-4">
+              <h3 class="font-display font-black text-lg text-white">التصميم الجرافيكي — المطبوعات</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <!-- صور المطبوعات: تظهر الموجودة فقط (printr1 إلى printr30) -->
+                <img src="images/printr1.jpeg" data-n="1" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 1" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr2.jpeg" data-n="2" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 2" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr3.jpeg" data-n="3" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 3" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr4.jpeg" data-n="4" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 4" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr5.jpeg" data-n="5" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 5" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr6.jpeg" data-n="6" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 6" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr7.jpeg" data-n="7" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 7" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr8.jpeg" data-n="8" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 8" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr9.jpeg" data-n="9" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 9" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr10.jpeg" data-n="10" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 10" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr11.jpeg" data-n="11" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 11" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr12.jpeg" data-n="12" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 12" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr13.jpeg" data-n="13" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 13" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr14.jpeg" data-n="14" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 14" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr15.jpeg" data-n="15" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 15" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr16.jpeg" data-n="16" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 16" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr17.jpeg" data-n="17" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 17" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr18.jpeg" data-n="18" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 18" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr19.jpeg" data-n="19" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 19" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr20.jpeg" data-n="20" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 20" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr21.jpeg" data-n="21" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 21" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr22.jpeg" data-n="22" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 22" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr23.jpeg" data-n="23" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 23" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr24.jpeg" data-n="24" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 24" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr25.jpeg" data-n="25" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 25" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr26.jpeg" data-n="26" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 26" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr27.jpeg" data-n="27" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 27" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr28.jpeg" data-n="28" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 28" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr29.jpeg" data-n="29" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 29" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+                <img src="images/printr30.jpeg" data-n="30" onerror="var c=[],n=this.dataset.n,i=+this.dataset.i||0;['printr','print','printer'].forEach(function(p){['jpeg','jpg','png'].forEach(function(x){c.push('images/'+p+n+'.'+x)})});if(++i<c.length){this.dataset.i=i;this.src=c[i]}else this.remove()" alt="مطبوعات 30" class="group-gallery-img w-full h-36 object-cover rounded-2xl border border-white/15">
+              </div>
+            </article>
+
+
+          </div>
+        </div>
+      </section>
+
+      <style>.book-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.book-stage {
+  width: 100%;
+  max-width: 340px;       /* تحكمي بحجم عرض منطقة الكتاب */
+  height: 260px;          /* ارتفاع متوازن يبقيه صغير ومرتب */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.book-cover-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  /* ظل يعطي عمق للكتاب كأنه بارز فوق الخلفية */
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.book-cover-img:hover {
+  transform: translateY(-4px) scale(1.02);
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.34));
+}
+
+.book-details {
+  text-align: center;
+  
+}</style>
+
+   <!-- شريط الشعارات المتحرك -->
+      <section id="works-marquee" class="relative z-10 w-full max-w-full pt-8 pb-4 overflow-hidden" aria-label="شريط الشعارات المتحرك">
+        <h2 class="font-display text-3xl sm:text-4xl font-black mb-8">عملائي</h2>
+        <div dir="ltr" class="marquee-viewport">
+          <div class="marquee-track">
+
+            <!-- المجموعة الأولى -->
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/31.jpeg" alt="شعار 31" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/32.jpeg" alt="شعار 32" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/33.jpeg" alt="شعار 33" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/34.jpeg" alt="شعار 34" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/35.jpeg" alt="شعار 35" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/36.jpeg" alt="شعار 36" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/37.jpeg" alt="شعار 37" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/38.jpeg" alt="شعار 38" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+  <img src="images/41.jpeg" alt="شعار 41" class="w-3/4 h-3/4 object-contain rounded-lg">
+</div>
+<div class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+  <img src="images/42.jpeg" alt="شعار 42" class="w-3/4 h-3/4 object-contain rounded-lg">
+</div>
+
+            <!-- المجموعة الثانية المكررة (نفس الشعارات بنفس الترتيب لضمان الحركة المستمرة بلا انقطاع) -->
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/31.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/32.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/33.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/34.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/35.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/36.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/37.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/38.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+                 <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/41.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+            <div aria-hidden="true" class="shrink-0 w-44 sm:w-48 h-44 sm:h-48 p-5 rounded-2xl overflow-hidden border border-white/25 shadow-md bg-white/10 backdrop-blur-sm flex items-center justify-center">
+              <img src="images/42.jpeg" alt="" class="w-3/4 h-3/4 object-contain rounded-lg">
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- نافذة عرض الصور والتنقّل داخل المجموعة -->
+  <div id="design-lightbox" role="dialog" aria-modal="true" aria-label="عرض تفاصيل التصميم">
+    <div class="relative w-full max-w-4xl glass-card rounded-3xl p-4 sm:p-6 border border-white/25 space-y-4">
+      <div class="flex items-center justify-between gap-3 border-b border-white/15 pb-3">
+        <div class="space-y-0.5">
+          <p id="lightbox-group-title" class="font-display font-black text-base sm:text-lg text-white"></p>
+          <p id="lightbox-counter" class="text-xs text-white/75 font-bold"></p>
+        </div>
+        <button type="button" id="lightbox-close" aria-label="إغلاق" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="relative flex items-center justify-center min-h-[260px] sm:min-h-[400px] bg-black/25 rounded-2xl overflow-hidden p-3">
+        <img id="lightbox-img" src="" alt="" class="max-h-[70vh] w-auto max-w-full object-contain rounded-xl">
+      </div>
+
+      <div id="lightbox-nav-bar" class="flex items-center justify-between gap-4 pt-1">
+        <button type="button" id="lightbox-prev" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>السابق</span>
+        </button>
+
+        <span id="lightbox-caption" class="text-xs sm:text-sm text-white/85 font-bold truncate"></span>
+
+        <button type="button" id="lightbox-next" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
+          <span>التالي</span>
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- التذييل في الأسفل -->
+  <div id="site-footer"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+  
+  </script>
+<!-- في آخر الصفحة قبل </body> إذا لم يكن مضافاً -->
+<script src="js/identities.js"></script>
+<script src="js/lightbox-zoom.js"></script>
+</body>
+</html>
